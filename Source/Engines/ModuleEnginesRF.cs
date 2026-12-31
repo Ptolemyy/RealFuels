@@ -249,7 +249,11 @@ namespace RealFuels
             Fields[nameof(thrustCurveDisplay)].guiActive = useThrustCurve;
 
             var group = Fields[nameof(propellantStatus)].group;
-            Fields[nameof(engineTempString)].group = group;
+            // SolverEngines renamed its PAW temperature field. This optional label
+            // must not prevent the remaining groups or engine startup from running.
+            var temperature = Fields["engineTemp"] ?? Fields["engineTempString"];
+            if (temperature != null)
+                temperature.group = group;
             Fields[nameof(actualThrottle)].group = group;
             Fields[nameof(realIsp)].group = group;
             Fields[nameof(finalThrust)].group = group;
